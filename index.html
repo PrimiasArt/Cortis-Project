@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Báo Giá Dự Án Website "18 EOMJI" — 28/12/2026</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-soft: #fff7ed;
+      --ink: #111827;
+      --muted: #525b6a;
+      --border: #e5e7eb;
+      --border-strong: #d1d5db;
+      --orange: #ea580c;
+      --orange-dark: #c2410c;
+      --amber-bg: #fffbeb;
+      --amber-border: #fcd34d;
+      --amber-ink: #78350f;
+      --green: #059669;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 1024px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .card-pad { padding: 24px; }
+    .header-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--orange);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .badge-solid { background: var(--orange); color: #fff; }
+    h1 { margin: 10px 0 6px; font-size: 26px; line-height: 1.25; letter-spacing: -0.02em; }
+    h2 { margin: 0; font-size: 16px; font-weight: 700; }
+    h3 { margin: 0; font-size: 15px; font-weight: 700; }
+    .meta { color: var(--muted); font-size: 13px; margin: 0; }
+    .meta strong { color: var(--ink); }
+    .header-right { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+    .header-dates { font-size: 12px; color: var(--muted); line-height: 1.6; }
+    .btn-print {
+      border: 0;
+      background: var(--orange);
+      color: #fff;
+      font-weight: 600;
+      font-size: 12px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .btn-print:hover { background: var(--orange-dark); }
+    .controls {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      font-size: 12px;
+    }
+    .ctrl-label { display: flex; flex-direction: column; gap: 5px; }
+    .ctrl-label span { color: var(--muted); font-weight: 600; }
+    select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 12px;
+    }
+    .ctrl-checks { display: flex; flex-direction: column; justify-content: flex-end; gap: 7px; }
+    .check-item { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 12px; user-select: none; }
+    .check-item input { accent-color: var(--orange); width: 15px; height: 15px; }
+    .notice {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-ink);
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .notice-tag {
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 11px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .tier-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .tier-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .tier-card.recommended {
+      border: 2px solid var(--orange);
+      box-shadow: 0 10px 28px -12px rgba(234, 88, 12, 0.25);
+    }
+    .tier-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .tier-promo { font-size: 11px; font-weight: 700; color: var(--green); }
+    .tier-title { font-size: 18px; font-weight: 800; margin: 10px 0 4px; }
+    .tier-desc { font-size: 12.5px; color: var(--muted); margin: 0; }
+    .tier-price-box { padding-top: 14px; border-top: 1px solid var(--border); }
+    .tier-price-lbl { font-size: 11.5px; color: var(--muted); }
+    .tier-price { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; margin-top: 2px; }
+    .tier-card.recommended .tier-price { color: var(--orange); }
+    .tier-subprice { font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; margin-top: 3px; }
+    .tier-mini { padding-top: 12px; border-top: 1px solid var(--border); font-size: 12px; display: flex; flex-direction: column; gap: 6px; color: var(--muted); }
+    .tier-mini div { display: flex; justify-content: space-between; gap: 8px; }
+    .tier-mini strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+    .card-header {
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 660px; font-size: 13px; }
+    thead th {
+      text-align: left;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--border);
+      background: #fafafa;
+    }
+    thead th.num, tbody td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    thead th.rec, tbody td.rec { background: var(--surface-soft); }
+    thead th.rec { color: var(--orange); }
+    tbody td { padding: 12px 16px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tbody tr:last-child td { border-bottom: 0; }
+    .subnote { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; font-weight: 400; }
+    .row-subtotal td { background: #f9fafb; font-weight: 700; }
+    .row-total td { border-top: 2px solid var(--orange); font-weight: 800; font-size: 14px; }
+    .row-total td.rec { color: var(--orange); font-size: 16px; }
+    .row-opt td { font-size: 12px; color: var(--muted); font-style: italic; }
+    .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .scope-list { margin: 12px 0 0; padding-left: 18px; color: var(--muted); font-size: 13px; display: flex; flex-direction: column; gap: 8px; }
+    .scope-list strong { color: var(--ink); }
+    .pay-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .pay-pill {
+      background: var(--surface-soft);
+      color: var(--orange);
+      font-weight: 700;
+      font-size: 11.5px;
+      padding: 2px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .vat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+    .hosting-cards { padding: 16px 22px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; border-top: 1px solid var(--border); }
+    .vat-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .vat-box h3 { font-size: 13px; color: var(--ink); margin-bottom: 6px; }
+    .vat-box strong { color: var(--ink); }
+    .vat-box code {
+      background: #f3f4f6;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+    }
+    .ref-table { font-size: 12px; }
+    .strike { text-decoration: line-through; color: #9ca3af; font-weight: 400; }
+    .disclaimer { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 11.5px; color: var(--muted); }
+    footer { text-align: center; font-size: 12px; color: var(--muted); padding-top: 4px; }
+    @media (max-width: 820px) {
+      .controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tier-grid, .two-col, .vat-grid, .hosting-cards { grid-template-columns: 1fr; }
+      .header-right { align-items: flex-start; text-align: left; }
+    }
+    @media (max-width: 520px) {
+      body { padding: 12px 10px 32px; }
+      .card-pad { padding: 16px; }
+      .controls { grid-template-columns: 1fr; }
+      h1 { font-size: 21px; }
+    }
+    @media print {
+      @page { size: A4; margin: 11mm; }
+      body { background: #fff; padding: 0; font-size: 11px; }
+      .no-print { display: none !important; }
+      .card, .tier-card, .notice { box-shadow: none !important; break-inside: avoid; }
+      .container { gap: 12px; }
+      .card-pad { padding: 16px; }
+      table { min-width: 0; font-size: 10.5px; }
+      thead th, tbody td { padding: 8px 10px; }
+      .tier-price { font-size: 21px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="card card-pad">
+      <div class="header-top">
+        <div>
+          <span class="badge">Báo giá dự án · 18 EOMJI</span>
+          <h1>Website Tổng Hợp Project Sinh Nhật 18 Tuổi</h1>
+          <p class="meta">
+            Nghệ sĩ: <strong>SEONG HYEON (Cortis)</strong> &nbsp;·&nbsp;
+            Quy mô: <strong>~1.000 bài đăng / ~300 user</strong> &nbsp;·&nbsp;
+            Vận hành: <strong>12 tháng</strong>
+          </p>
+        </div>
+        <div class="header-right">
+          <div class="header-dates">
+            Ngày lập: <strong>28/12/2026</strong><br />
+            Hiệu lực: <strong>14 ngày</strong><br />
+            Tỷ giá: <strong>26.100đ / USD</strong>
+          </div>
+          <button type="button" class="btn-print no-print" onclick="window.print()">In / Xuất PDF gửi khách</button>
+        </div>
+      </div>
+
+      <div class="controls no-print">
+        <label class="ctrl-label">
+          <span>Thời điểm xuất hóa đơn (VAT)</span>
+          <select id="vatPeriod">
+            <option value="0.08">Đến 31/12/2026 — VAT 8%</option>
+            <option value="0.10" selected>Từ 01/01/2027 — VAT 10%</option>
+          </select>
+        </label>
+        <label class="ctrl-label">
+          <span>Chọn tên miền (1 năm)</span>
+          <select id="domainOption">
+            <option value="cf_com" selected>.com — Cloudflare (~292.000đ)</option>
+            <option value="tenten_com">.com — Tenten.vn (329.000đ + VAT)</option>
+            <option value="vn">.vn — Mắt Bão / Tenten (558k–560k)</option>
+            <option value="io_vn">.io.vn — Tenten.vn (40.8k–41k)</option>
+          </select>
+        </label>
+        <label class="ctrl-label">
+          <span>VAT tiền công làm web</span>
+          <select id="laborVatMode">
+            <option value="exempt" selected>KCT (Dịch vụ phần mềm)</option>
+            <option value="taxable">Chịu VAT theo kỳ (8% / 10%)</option>
+          </select>
+        </label>
+        <div class="ctrl-checks">
+          <label class="check-item">
+            <input id="useAzdigiPromo" type="checkbox" />
+            <span>Mã AZDIGI -35% <em>(đến 09/01/2027)</em></span>
+          </label>
+          <label class="check-item">
+            <input id="includeMaintenance" type="checkbox" />
+            <span>Cộng gói bảo trì 12 tháng</span>
+          </label>
+        </div>
+      </div>
+    </header>
+
+    <div class="notice">
+      <span class="notice-tag">Cập nhật VAT 25/12/2026</span>
+      <div>
+        Theo <strong>Công văn 21279/BTC-CST</strong> của Bộ Tài chính, chính sách giảm thuế GTGT xuống <strong>8%</strong> (NQ 204/2025/QH15 &amp; NĐ 174/2025/NĐ-CP)
+        <strong>hết hiệu lực ngày 31/12/2026</strong>. Từ <strong>01/01/2027</strong>, thuế suất GTGT dịch vụ chịu thuế quay về <strong>10%</strong>.
+        Báo giá mặc định hiển thị <strong>VAT 10%</strong> (có thể chuyển sang 8% ở thanh chọn phía trên nếu xuất hóa đơn trước hết 31/12/2026).
+      </div>
+    </div>
+
+    <section class="tier-grid" id="tierCards"></section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>1. Bảng so sánh chi tiết 3 gói (năm đầu tiên)</h2>
+        <span class="badge" id="activeSettingBadge"></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 36%;">Hạng mục chi phí</th>
+              <th class="num">Gói 1: Tiết kiệm</th>
+              <th class="num rec">Gói 2: Tiêu chuẩn ★</th>
+              <th class="num">Gói 3: Cao cấp</th>
+            </tr>
+          </thead>
+          <tbody id="comparisonBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="two-col">
+      <div class="card card-pad">
+        <h2>2. Phạm vi tính năng (áp dụng cả 3 gói)</h2>
+        <ul class="scope-list">
+          <li><strong>Trang chủ Gallery (Bento/Grid):</strong> Desktop 2 cột, Mobile 1 cột; lọc 7 danh mục chuẩn; hiệu ứng hover sáng nhẹ.</li>
+          <li><strong>Trang chi tiết Project riêng:</strong> Chuyển trang khi click (không popup), hiển thị ảnh chất lượng cao &amp; thông tin đầy đủ.</li>
+          <li><strong>Cổng nộp bài &amp; xử lý ảnh:</strong> 6 trường bắt buộc, upload ảnh ≤ 1MB, tự động nén/resize WebP.</li>
+          <li><strong>Tài khoản User (~300 user):</strong> Đăng nhập Google/Email, quản lý và chỉnh sửa bài đã gửi.</li>
+          <li><strong>Admin Dashboard:</strong> Kiểm duyệt bài (<em>Pending → Approve/Reject</em>), quản lý ~1.000 bài &amp; user (không phát sinh phí Airtable).</li>
+          <li><strong>Email tự động &amp; bàn giao:</strong> Thông báo khi bài được duyệt; nhập 5–10 bài mẫu test; trỏ domain, SSL (HTTPS) &amp; hướng dẫn Admin.</li>
+        </ul>
+      </div>
+
+      <div class="card card-pad" style="display:flex; flex-direction:column; gap:12px;">
+        <h2>3. Tiến độ thanh toán &amp; bàn giao</h2>
+        <div class="pay-item"><span class="pay-pill">Đợt 1 · 30%</span><span>Chốt phạm vi công việc, mã màu &amp; font chữ, khởi tạo dự án.</span></div>
+        <div class="pay-item"><span class="pay-pill">Đợt 2 · 40%</span><span>Hoàn thiện giao diện &amp; chạy thử đầy đủ tính năng trên link demo.</span></div>
+        <div class="pay-item"><span class="pay-pill">Đợt 3 · 30%</span><span>Kiểm thử, trỏ tên miền chính thức, bàn giao mã nguồn &amp; tài khoản Admin.</span></div>
+        <p class="meta" style="font-size:12px; margin-top:4px;">
+          <strong>Quyền sở hữu:</strong> Tên miền và tài khoản Hosting/Cloud đứng tên trực tiếp khách hàng.
+          Sau 12 tháng có thể xuất toàn bộ thành bản lưu trữ tĩnh miễn phí hosting, chỉ cần gia hạn domain nếu muốn giữ làm kỷ niệm.
+        </p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header" style="flex-direction:column; align-items:flex-start; gap:4px;">
+        <h2>4. Giá tên miền &amp; hạ tầng thực tế đã đối chiếu (28/12/2026)</h2>
+        <p class="meta" style="font-size:12px;">Áp dụng cho gói đăng ký lẻ đúng 1 năm (12 tháng), không dính điều kiện bắt buộc mua 2–3 năm.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th>Dịch vụ / Nhà cung cấp</th>
+              <th class="num">Chưa VAT</th>
+              <th class="num">Gồm VAT 8% (≤31/12/26)</th>
+              <th class="num">Gồm VAT 10% (≥01/01/27)</th>
+              <th>Cấu trúc thuế / Ghi chú</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>.com — Cloudflare Registrar</strong></td>
+              <td class="num">11,17 USD (~292.000đ)</td>
+              <td class="num">~292.000đ*</td>
+              <td class="num">~292.000đ*</td>
+              <td>Giá gốc Verisign + ICANN, free ẩn WHOIS. *Chưa phí thẻ QT/thuế nhà thầu (nếu DN).</td>
+            </tr>
+            <tr>
+              <td><strong>.com — Tenten.vn (sale năm đầu)</strong></td>
+              <td class="num">329.000đ <span class="strike">449k</span></td>
+              <td class="num">355.320đ</td>
+              <td class="num">361.900đ</td>
+              <td>100% là giá dịch vụ → chịu VAT toàn bộ. Xuất hóa đơn VN.</td>
+            </tr>
+            <tr>
+              <td><strong>.vn — Mắt Bão / Tenten.vn</strong></td>
+              <td class="num">550.000đ</td>
+              <td class="num">558.000đ</td>
+              <td class="num">560.000đ</td>
+              <td>100k lệ phí + 350k duy trì (KCT) + 100k phí DV quản trị (chịu VAT). Gia hạn 458k/460k.</td>
+            </tr>
+            <tr>
+              <td><strong>.io.vn — Tenten.vn</strong> (Mắt Bão: 51,6k)</td>
+              <td class="num">40.000đ</td>
+              <td class="num">40.800đ</td>
+              <td class="num">41.000đ</td>
+              <td>10k lệ phí + 20k duy trì (KCT) + 10k phí DV (chịu VAT). Mắt Bão phí DV 20k.</td>
+            </tr>
+            <tr>
+              <td><strong>Cloud Free Tier (Gói 1)</strong></td>
+              <td class="num">0đ</td>
+              <td class="num">0đ</td>
+              <td class="num">0đ</td>
+              <td>Cloudflare Pages / Vercel Hobby + Supabase Free (cần ping tránh pause 7 ngày) + R2 + Resend.</td>
+            </tr>
+            <tr>
+              <td><strong>AZDIGI X-Platinum — Tăng Tốc 2</strong></td>
+              <td class="num">1.668.000đ</td>
+              <td class="num">1.801.440đ</td>
+              <td class="num">1.834.800đ</td>
+              <td>1 vCPU, 1 GB RAM, 15 GB NVMe · Mã <code>HELLO2027_35OFF</code> (-35% đến 09/01/27): 1.084.800đ.</td>
+            </tr>
+            <tr style="background: var(--surface-soft);">
+              <td><strong>AZDIGI X-Platinum — Tăng Tốc 3</strong></td>
+              <td class="num"><strong>2.988.000đ</strong></td>
+              <td class="num"><strong>3.227.040đ</strong></td>
+              <td class="num"><strong>3.286.800đ</strong></td>
+              <td>2 vCPU, 2 GB RAM, 25 GB NVMe, backup tuần · Mã KM -35%: <strong>1.942.800đ</strong> (chưa VAT).</td>
+            </tr>
+            <tr>
+              <td><strong>Vercel Pro + Supabase Pro (Gói 3)</strong></td>
+              <td class="num">540 USD (~14.094.000đ)</td>
+              <td class="num">~14.094.000đ*</td>
+              <td class="num">~14.094.000đ*</td>
+              <td>Vercel 20 USD/th + Supabase 25 USD/th. *Chưa gồm thuế QT, phí thẻ (~2–3%) / FCT nếu DN.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header" style="flex-direction:column; align-items:flex-start; gap:4px;">
+        <h2>5. Giải thích &amp; so sánh Hosting / Server &amp; Database (12 tháng)</h2>
+        <p class="meta" style="font-size:12px;">Giải thích rõ sự khác biệt giữa 3 gói hạ tầng, giới hạn băng thông tối thiểu – tối đa và lợi ích khi nâng cấp.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="ref-table" style="min-width:720px;">
+          <thead>
+            <tr>
+              <th style="width:21%;">Tiêu chí so sánh</th>
+              <th style="width:26%;">Gói 1: Cloud Free Tier<br /><span style="font-weight:400; text-transform:none;">0đ / năm</span></th>
+              <th class="rec" style="width:27%;">Gói 2: AZDIGI VPS NVMe ★<br /><span style="font-weight:400; text-transform:none;">2.988.000đ/năm (chưa VAT)</span></th>
+              <th style="width:26%;">Gói 3: Managed Cloud Pro<br /><span style="font-weight:400; text-transform:none;">~14.094.000đ/năm</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Mô hình vận hành</strong></td>
+              <td>Dùng chung hạ tầng Serverless miễn phí (Cloudflare Pages / Vercel Hobby + Supabase Free).</td>
+              <td class="rec"><strong>Máy chủ ảo riêng (VPS)</strong> đặt tại Việt Nam, chạy 24/7 độc lập, không bị ảnh hưởng bởi web khác.</td>
+              <td><strong>Cloud quản lý tự động</strong> toàn cầu (Vercel Pro + Supabase Pro), không cần tự bảo trì máy chủ.</td>
+            </tr>
+            <tr>
+              <td><strong>Cấu hình CPU / RAM / Ổ cứng</strong></td>
+              <td>Shared CPU · Supabase Nano (<strong>≤ 0,5 GB RAM</strong> dùng chung).</td>
+              <td class="rec"><strong>2 vCPU</strong> Intel Xeon Platinum Gen 2 · <strong>2 GB RAM riêng</strong> · <strong>25 GB NVMe</strong> RAID-10.</td>
+              <td>Compute tự động mở rộng (Fluid Compute) · Supabase Micro ($10 credit/tháng).</td>
+            </tr>
+            <tr>
+              <td><strong>Băng thông web (tối thiểu / tối đa)</strong></td>
+              <td>• <strong>Vercel Hobby:</strong> tối đa <strong>100 GB/tháng</strong> (1M CDN req).<br />• <strong>Cloudflare Pages:</strong> file tĩnh <strong>không giới hạn</strong> (100.000 API/SSR req/ngày).<br />• <strong>DB Egress:</strong> <strong>5 GB/tháng</strong> (+5 GB cached).</td>
+              <td class="rec">• Cổng mạng <strong>1 Gbps</strong> (tốc độ tối đa đường truyền).<br />• Lưu lượng <strong>không giới hạn</strong> (chính sách <em>fair-use</em>).<br />• Ping trong nước nhanh (~5–30ms).</td>
+              <td>• <strong>Vercel Pro:</strong> <strong>1 TB/tháng</strong> + 10M Edge Requests (vượt tính phí theo mức dùng).<br />• <strong>Supabase Pro:</strong> <strong>250 GB/tháng</strong> (+250 GB cached; vượt: 0,09 USD/GB).</td>
+            </tr>
+            <tr>
+              <td><strong>Băng thông ảnh (cả 3 gói)</strong></td>
+              <td colspan="3">Toàn bộ ảnh poster (~1.000 ảnh ≤ 1MB, nén WebP chỉ ~200–500 MB) tách riêng trên <strong>Cloudflare R2</strong>: miễn phí <strong>10 GB lưu trữ</strong>, 10 triệu lượt đọc/tháng và <strong>0đ băng thông tải ảnh (không giới hạn egress trực tiếp)</strong> — giúp cả 3 gói tải ảnh nhanh toàn cầu mà không tốn phí băng thông.</td>
+            </tr>
+            <tr>
+              <td><strong>Dung lượng DB &amp; user</strong></td>
+              <td>DB <strong>500 MB</strong> · tối đa <strong>50.000 MAU</strong> (rất dư cho ~1.000 bài &amp; ~300 user).</td>
+              <td class="rec">Lưu chung trên <strong>25 GB NVMe</strong> (không giới hạn cứng số lượng user/bài).</td>
+              <td>DB <strong>8 GB</strong> (vượt: 0,125 USD/GB) · <strong>100.000 MAU</strong> · File storage <strong>100 GB</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>Lượt xem ước tính*</strong></td>
+              <td>~<strong>50.000 lượt/tháng</strong> nếu host trả ~2 MB/lượt; cao hơn nhiều lần khi ảnh đi qua R2.</td>
+              <td class="rec"><strong>Hàng chục → hàng trăm nghìn lượt/tháng</strong> (ổn định tốt ngày sinh nhật nhờ CDN cache + R2).</td>
+              <td>~<strong>500.000+ lượt/tháng</strong> riêng phần Vercel 1 TB; sẵn sàng khi viral toàn cầu.</td>
+            </tr>
+            <tr>
+              <td><strong>Sao lưu &amp; độ ổn định</strong></td>
+              <td><strong>Không có backup tự động</strong> · Không SLA · <em>Tự pause nếu 7 ngày không ai truy cập</em>.</td>
+              <td class="rec"><strong>Backup hằng tuần</strong> (lưu 2 bản) · <strong>Cam kết SLA 99,9%</strong> · Không ngủ đông.</td>
+              <td><strong>Backup hằng ngày</strong> (lưu 7 ngày) · Không ngủ đông · Hỗ trợ email từ hãng.</td>
+            </tr>
+            <tr>
+              <td><strong>Hạn chế / Rủi ro</strong></td>
+              <td>Vượt 100 GB/5 GB sẽ <strong>tạm khóa đến chu kỳ sau (tới 30 ngày)</strong>; Vercel Hobby chỉ cho <strong>dự án phi thương mại</strong>.</td>
+              <td class="rec">Cần kỹ thuật quản trị Linux/VPS; fan Âu/Mỹ có thể trễ API vài chục ms so với Edge toàn cầu.</td>
+              <td>Chi phí cao nhất; có thể phát sinh phí vượt ngưỡng nếu tắt Spend Cap (<em>Supabase mặc định bật</em>).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="hosting-cards">
+        <div class="vat-box">
+          <h3>Gói thấp (Gói 1) thì sao?</h3>
+          Vẫn chạy ổn cho dự án sinh nhật <strong>phi thương mại</strong> (~1.000 bài, ~300 user). Tuy nhiên cần đặt lịch tự ping để Supabase khỏi ngủ đông, tự tải backup thủ công và có nguy cơ tạm khóa nếu đột biến vượt hạn mức tháng.
+        </div>
+        <div class="vat-box" style="border-color:#fdba74; background:var(--surface-soft);">
+          <h3 style="color:var(--orange);">Nâng Gói 1 → Gói 2 được gì?</h3>
+          Loại bỏ rủi ro ngủ đông 7 ngày và khóa quota đột ngột; có <strong>CPU/RAM riêng, băng thông không giới hạn (fair-use)</strong>, backup hằng tuần và SLA 99,9%. Sau này có thể nâng lên <em>Tăng Tốc 4</em> (4 vCPU/4 GB — 339k/tháng chưa VAT) không cần đổi code.
+        </div>
+        <div class="vat-box">
+          <h3>Nâng Gói 2 → Gói 3 được gì?</h3>
+          Không phải tự quản trị server; có <strong>backup tự động mỗi ngày</strong>, CDN &amp; Edge phủ toàn cầu (tối ưu khi fan Hàn Quốc, Mỹ, Châu Âu truy cập cùng lúc ngày sinh nhật Idol), dễ mở rộng tự động khi traffic tăng vọt.
+        </div>
+      </div>
+      <div style="padding:0 22px 16px; font-size:11.5px; color:var(--muted);">
+        * Quy đổi lượt xem là ước tính tham khảo với trang trung bình ~1,5–2 MB/lượt trước khi tách ảnh tĩnh qua Cloudflare R2 (thực tế khi đã tối ưu WebP + CDN, số lượt xem đáp ứng sẽ còn cao hơn).
+      </div>
+    </section>
+
+    <section class="card card-pad">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; padding-bottom:10px; border-bottom:1px solid var(--border);">
+        <h2>6. Ghi chú chi tiết về biểu phí thuế GTGT (VAT) &amp; hóa đơn</h2>
+        <span class="meta" style="font-size:12px;">Áp dụng tại Việt Nam · Cập nhật 28/12/2026</span>
+      </div>
+
+      <div class="vat-grid">
+        <div class="vat-box">
+          <h3>A. Mốc chuyển thuế suất 8% → 10% (01/01/2027)</h3>
+          Theo <strong>Nghị quyết 204/2025/QH15</strong> và <strong>Nghị định 174/2025/NĐ-CP</strong>, mức giảm thuế GTGT còn <strong>8%</strong> (và giảm 20% tỷ lệ % đối với hộ/cá nhân kinh doanh) chỉ áp dụng đến hết <strong>31/12/2026</strong>. Theo <strong>Công văn 21279/BTC-CST (25/12/2026)</strong>, từ <strong>01/01/2027</strong> thuế suất quay lại <strong>10%</strong> theo Luật Thuế GTGT 48/2024/QH15. Thuế suất tính theo <strong>thời điểm xuất hóa đơn</strong> (Điều 8), không theo ngày báo giá hay ký hợp đồng.
+        </div>
+
+        <div class="vat-box">
+          <h3>B. Tiền công thiết kế &amp; lập trình website</h3>
+          Hoạt động sản xuất/lập trình phần mềm &amp; thiết kế website đáp ứng điều kiện dịch vụ phần mềm thường thuộc nhóm <strong>Không chịu thuế GTGT (KCT)</strong> — cần <em>tách riêng rõ từng hạng mục trong hợp đồng &amp; hóa đơn</em>. Nếu gộp chung gói hoặc hạng mục là thiết kế đồ họa/vận hành/bảo trì không gắn với nâng cấp phần mềm thì áp dụng <strong>VAT 8% (≤31/12/26) / 10% (≥01/01/27)</strong>.
+        </div>
+
+        <div class="vat-box">
+          <h3>C. Tên miền .VN vs tên miền quốc tế (.COM)</h3>
+          <strong>Tên miền Việt Nam (.vn, .io.vn, .com.vn):</strong> Lệ phí đăng ký và phí duy trì nộp ngân sách nhà nước là khoản thu hộ (<strong>KCT</strong>); chỉ riêng <em>phí dịch vụ tài khoản quản trị</em> của nhà đăng ký chịu VAT (8% → 10%). Theo <strong>Thông tư 149/2026/TT-BTC</strong>, từ 01/01/2027–31/12/2030 miễn lệ phí/phí duy trì cho một số đối tượng ưu tiên (như <code>.biz.vn</code> cho DN mới, <code>.id.vn</code> cho công dân 18–23 tuổi).<br />
+          <strong>Tên miền .com mua tại VN:</strong> 100% giá dịch vụ chịu VAT (8% → 10%).
+        </div>
+
+        <div class="vat-box">
+          <h3>D. Hosting/VPS, Cloud nước ngoài &amp; Freelancer</h3>
+          <strong>VPS/Hosting trong nước (AZDIGI, Vietnix, Tenten…):</strong> Giá niêm yết <em>chưa gồm VAT</em>; áp dụng <strong>8%</strong> (≤31/12/26) hoặc <strong>10%</strong> (≥01/01/27).<br />
+          <strong>Cloud/Domain quốc tế (Cloudflare, Vercel, Supabase):</strong> Thanh toán USD, chịu phí chuyển đổi ngoại tệ thẻ (~2–3%). Doanh nghiệp VN hạch toán chi phí cần kiểm tra nghĩa vụ <strong>thuế nhà thầu nước ngoài (FCT)</strong> nếu NCC chưa khấu trừ tại VN.<br />
+          <strong>Ký trực tiếp với Freelancer / cá nhân:</strong> Không xuất hóa đơn GTGT khấu trừ (DN chi trả ≥ 2.000.000đ/lần lưu ý khấu trừ <strong>10% thuế TNCN</strong> tại nguồn).
+        </div>
+      </div>
+
+      <p class="disclaimer">
+        * Ghi chú về thuế trên mang tính tham khảo dự toán theo quy định công bố đến 28/12/2026; thuế suất thực tế trên hóa đơn sẽ căn cứ theo tư cách pháp nhân đơn vị thực hiện, nội dung hợp đồng tách mục và thời điểm lập hóa đơn.
+      </p>
+    </section>
+
+    <footer>
+      Dự án Website <strong>18 EOMJI</strong> · Báo giá tham chiếu ngày 28/12/2026 · Nguồn giá: Cloudflare, Tenten.vn, Mắt Bão, AZDIGI, Vercel, Supabase, Resend.
+    </footer>
+  </div>
+
+  <script>
+    const FX = 26100;
+    const DOMAINS = {
+      cf_com: { label: '.com (Cloudflare)', short: '.com — Cloudflare Registrar (11,17 USD)', baseNoVat: 292000, taxablePortion: 0, isForeign: true, vatNote: 'Giá gốc QT (chưa phí thẻ/FCT)' },
+      tenten_com: { label: '.com (Tenten.vn)', short: '.com — Tenten.vn (giá sale năm đầu)', baseNoVat: 329000, taxablePortion: 329000, isForeign: false, vatNote: '100% chịu VAT' },
+      vn: { label: '.vn (Mắt Bão / Tenten)', short: '.vn — Mắt Bão / Tenten.vn (năm đầu)', baseNoVat: 550000, taxablePortion: 100000, isForeign: false, vatNote: 'Chỉ 100k phí DV quản trị chịu VAT' },
+      io_vn: { label: '.io.vn (Tenten.vn)', short: '.io.vn — Tenten.vn (năm đầu)', baseNoVat: 40000, taxablePortion: 10000, isForeign: false, vatNote: 'Chỉ 10k phí DV quản trị chịu VAT' }
+    };
+    const TIERS = [
+      { id: 'basic', name: 'Gói 1: Tiết kiệm', tagline: 'Bản gọn theo mẫu sẵn, tối ưu ngân sách cộng đồng fan', recommended: false, labor: 3000000, hostingName: 'Cloud Free Tier', hostingDetail: 'Cloudflare Pages/Vercel Hobby + Supabase Free', hostingNoVat: 0, hostingTaxable: 0, hostingForeign: false, maintenance: 1000000, badge: 'Tối ưu chi phí' },
+      { id: 'standard', name: 'Gói 2: Tiêu chuẩn', tagline: 'Thiết kế riêng theo brief, VPS NVMe ổn định 24/7', recommended: true, labor: 6000000, hostingName: 'AZDIGI X-Platinum VPS', hostingDetail: 'Tăng Tốc 3 (2 vCPU, 2 GB RAM, 25 GB NVMe)', hostingNoVat: 2988000, hostingPromoNoVat: 1942800, hostingTaxable: 2988000, hostingForeign: false, maintenance: 2400000, badge: 'Khuyên dùng' },
+      { id: 'pro', name: 'Gói 3: Cao cấp', tagline: 'Tùy biến UI/UX nâng cao, hiệu ứng mượt & Cloud Pro toàn cầu', recommended: false, labor: 10000000, hostingName: 'Vercel Pro + Supabase Pro', hostingDetail: '540 USD/năm (20 + 25 USD/tháng × 12)', hostingNoVat: 540 * FX, hostingTaxable: 0, hostingForeign: true, maintenance: 4800000, badge: 'Toàn cầu · Cloud Pro' }
+    ];
+    const fmt = (n) => Math.round(n).toLocaleString('vi-VN') + 'đ';
+
+    function calcTier(tier, vatRate, domainKey, laborVatMode, usePromo, includeMaint) {
+      const dom = DOMAINS[domainKey];
+      const hostingBase = (tier.id === 'standard' && usePromo) ? tier.hostingPromoNoVat : tier.hostingNoVat;
+      const hostingTaxable = (tier.id === 'standard' && usePromo) ? tier.hostingPromoNoVat : tier.hostingTaxable;
+      const laborVat = laborVatMode === 'taxable' ? tier.labor * vatRate : 0;
+      const domainVat = dom.taxablePortion * vatRate;
+      const hostingVat = hostingTaxable * vatRate;
+      const maintBase = includeMaint ? tier.maintenance : 0;
+      const maintVat = includeMaint ? tier.maintenance * vatRate : 0;
+      const subtotalNoVat = tier.labor + dom.baseNoVat + hostingBase + maintBase;
+      const totalVat = laborVat + domainVat + hostingVat + maintVat;
+      return { dom, hostingBase, laborVat, domainVat, hostingVat, maintBase, maintVat, subtotalNoVat, totalVat, grandTotal: subtotalNoVat + totalVat, hasForeignNote: dom.isForeign || tier.hostingForeign };
+    }
+
+    function render() {
+      const vatRate = parseFloat(document.getElementById('vatPeriod').value);
+      const vatPct = Math.round(vatRate * 100);
+      const domainKey = document.getElementById('domainOption').value;
+      const laborVatMode = document.getElementById('laborVatMode').value;
+      const usePromo = document.getElementById('useAzdigiPromo').checked;
+      const includeMaint = document.getElementById('includeMaintenance').checked;
+      const dom = DOMAINS[domainKey];
+
+      document.getElementById('activeSettingBadge').textContent =
+        `VAT ${vatPct}% · ${dom.label}${usePromo ? ' · KM AZDIGI -35%' : ''}${includeMaint ? ' · Gồm bảo trì' : ''}`;
+
+      const results = TIERS.map(t => ({ tier: t, calc: calcTier(t, vatRate, domainKey, laborVatMode, usePromo, includeMaint) }));
+
+      document.getElementById('tierCards').innerHTML = results.map(({ tier, calc }) => `
+        <div class="tier-card ${tier.recommended ? 'recommended' : ''}">
+          <div>
+            <div class="tier-head">
+              <span class="badge ${tier.recommended ? 'badge-solid' : ''}">${tier.badge}</span>
+              ${tier.id === 'standard' && usePromo ? '<span class="tier-promo">Đã áp mã -35%</span>' : ''}
+            </div>
+            <div class="tier-title">${tier.name}</div>
+            <p class="tier-desc">${tier.tagline}</p>
+            <div class="tier-price-box">
+              <div class="tier-price-lbl">Tổng dự toán năm đầu ${calc.hasForeignNote ? '(ước tính)*' : ''}</div>
+              <div class="tier-price">${fmt(calc.grandTotal)}</div>
+              <div class="tier-subprice">Trước VAT: ${fmt(calc.subtotalNoVat)} · VAT VN: ${fmt(calc.totalVat)}</div>
+            </div>
+          </div>
+          <div class="tier-mini">
+            <div><span>Tiền công</span><strong>${fmt(tier.labor)}</strong></div>
+            <div><span>Domain ${dom.label}</span><strong>${fmt(dom.baseNoVat + calc.domainVat)}</strong></div>
+            <div><span>${tier.hostingName}</span><strong>${fmt(calc.hostingBase + calc.hostingVat)}</strong></div>
+            ${includeMaint ? `<div><span>Bảo trì (gồm VAT)</span><strong>${fmt(calc.maintBase + calc.maintVat)}</strong></div>` : ''}
+          </div>
+        </div>
+      `).join('');
+
+      const [r1, r2, r3] = results;
+      const rows = [
+        { label: `Tiền công thiết kế & lập trình<span class="subnote">${laborVatMode === 'exempt' ? 'Mặc định KCT (dịch vụ phần mềm)' : `Đang tính chịu VAT ${vatPct}%`}</span>`, vals: [fmt(r1.tier.labor), fmt(r2.tier.labor), fmt(r3.tier.labor)] },
+        { label: `Tên miền (1 năm)<span class="subnote">${dom.short} · ${dom.vatNote}</span>`, vals: [fmt(r1.calc.dom.baseNoVat), fmt(r2.calc.dom.baseNoVat), fmt(r3.calc.dom.baseNoVat)] },
+        { label: `Hosting / Server & Database (12 tháng)<span class="subnote">${r2.tier.hostingDetail}${usePromo ? ' — đã giảm 35% (KM đến 09/01/27)' : ' — giá gốc 12 tháng'}</span>`, vals: [`${fmt(r1.calc.hostingBase)}<span class="subnote">Cloud Free Tier</span>`, `${fmt(r2.calc.hostingBase)}<span class="subnote">AZDIGI VPS NVMe</span>`, `${fmt(r3.calc.hostingBase)}<span class="subnote">540 USD (Cloud Pro)*</span>`] },
+        { label: `Lưu trữ ảnh, CDN, SSL & Email tự động<span class="subnote">Cloudflare R2 (10 GB free) + Cloudflare SSL + Resend Free</span>`, vals: ['0đ', '0đ', '0đ'] }
+      ];
+      if (includeMaint) {
+        rows.push({ label: `Bảo trì & hỗ trợ kỹ thuật (12 tháng)<span class="subnote">Chịu VAT ${vatPct}% (dịch vụ hỗ trợ định kỳ)</span>`, vals: [fmt(r1.calc.maintBase), fmt(r2.calc.maintBase), fmt(r3.calc.maintBase)] });
+      }
+      rows.push(
+        { cls: 'row-subtotal', label: 'Cộng trước thuế GTGT (VNĐ)', vals: results.map(r => fmt(r.calc.subtotalNoVat)) },
+        { label: `Thuế GTGT (VAT) nội địa ước tính<span class="subnote">Áp dụng mức ${vatPct}% trên các hạng mục chịu thuế tại VN</span>`, vals: results.map(r => `${fmt(r.calc.totalVat)}${r.calc.hasForeignNote ? '<span class="subnote">*Chưa gồm thuế QT/FCT</span>' : ''}`) },
+        { cls: 'row-total', label: `TỔNG THANH TOÁN NĂM ĐẦU ${includeMaint ? '(GỒM BẢO TRÌ)' : '(CHƯA BẢO TRÌ)'}`, vals: results.map(r => fmt(r.calc.grandTotal)) }
+      );
+      const optRow = !includeMaint ? `<tr class="row-opt"><td>Tùy chọn thêm: Bảo trì 12 tháng (chưa VAT / gồm VAT ${vatPct}%)</td><td class="num">${fmt(1000000)} / ${fmt(1000000 * (1 + vatRate))}</td><td class="num rec">${fmt(2400000)} / ${fmt(2400000 * (1 + vatRate))}</td><td class="num">${fmt(4800000)} / ${fmt(4800000 * (1 + vatRate))}</td></tr>` : '';
+
+      document.getElementById('comparisonBody').innerHTML = rows.map(row => `
+        <tr class="${row.cls || ''}">
+          <td>${row.label}</td>
+          <td class="num">${row.vals[0]}</td>
+          <td class="num rec">${row.vals[1]}</td>
+          <td class="num">${row.vals[2]}</td>
+        </tr>
+      `).join('') + optRow;
+    }
+
+    ['vatPeriod', 'domainOption', 'laborVatMode', 'useAzdigiPromo', 'includeMaintenance']
+      .forEach(id => document.getElementById(id).addEventListener('change', render));
+    render();
+  </script>
+</body>
+</html>
