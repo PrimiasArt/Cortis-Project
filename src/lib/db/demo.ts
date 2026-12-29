@@ -5,9 +5,13 @@ import type { Repo } from "./index";
 type Store = { projects: Project[]; users: User[] };
 
 function poster(title: string, i: number) {
-  const bg = ["#ff6a13", "#111111", "#ffffff"][i % 3];
-  const fg = i % 3 === 2 ? "#111111" : "#ffffff";
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000"><rect width="800" height="1000" fill="${bg}"/><text x="60" y="560" font-family="sans-serif" font-size="300" font-weight="900" fill="${fg}">18</text><text x="60" y="680" font-family="sans-serif" font-size="52" fill="${fg}">${title}</text></svg>`;
+  const [from, to, pop] = [
+    ["#ff6a13", "#7a1300", "#ffd9a8"], ["#1b1035", "#ff4d6d", "#ffd166"], ["#00343a", "#ff8a3d", "#c8fff4"],
+    ["#2b0a3d", "#ff6a13", "#f6c6ff"], ["#0b1d51", "#ff9e64", "#a8d8ff"], ["#3a0d0d", "#ffb703", "#fff1c1"],
+    ["#101010", "#ff5400", "#ffffff"],
+  ][i % 7];
+  const rings = [150, 220, 290, 360].map((r) => `<circle cx="${180 + i * 75}" cy="330" r="${r}"/>`).join("");
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${from}"/><stop offset="1" stop-color="${to}"/></linearGradient><radialGradient id="o"><stop stop-color="${pop}"/><stop offset="1" stop-color="${pop}" stop-opacity="0"/></radialGradient></defs><rect width="800" height="1000" fill="url(#g)"/><circle cx="${620 - i * 70}" cy="${230 + (i % 3) * 90}" r="330" fill="url(#o)" opacity=".75"/><g fill="none" stroke="${pop}" stroke-opacity=".35" stroke-width="2">${rings}</g><text x="400" y="600" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="430" font-weight="900" letter-spacing="-24" fill="#fff" fill-opacity=".92">18</text><text x="48" y="80" font-family="Arial,sans-serif" font-size="28" letter-spacing="8" fill="#fff">SAMPLE POSTER</text></svg>`;
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
 

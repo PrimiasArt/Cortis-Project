@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
+import { Be_Vietnam_Pro, Bricolage_Grotesque } from "next/font/google";
 import Link from "next/link";
+import Spotlight from "@/components/Spotlight";
 import { signOut } from "./actions";
 import { currentUser } from "@/lib/auth";
 import { hasSupabase, siteUrl } from "@/lib/config";
 import "./globals.css";
+
+const body = Be_Vietnam_Pro({ subsets: ["latin", "vietnamese"], weight: ["400", "600", "700"], variable: "--font-body" });
+const display = Bricolage_Grotesque({ subsets: ["latin", "vietnamese"], variable: "--font-display" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -15,8 +20,9 @@ export const metadata: Metadata = {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const user = await currentUser();
   return (
-    <html lang="vi">
+    <html lang="vi" className={`${body.variable} ${display.variable}`}>
       <body>
+        <Spotlight />
         <header className="top">
           <Link href="/pack1" className="brand">18 <span>EOMJI</span></Link>
           <nav>
